@@ -16,8 +16,6 @@ build:
   number: 4
   skip:
     - win
-    # PY8_parallelization is broken on osx-64
-    - osx and x86_64
   script:
     # Manually compile MG5aMC_PY8_interface.cc instead of using compile.py
     - $CXX ./MG5aMC_PY8_interface.cc -o MG5aMC_PY8_interface $CXXFLAGS $(pythia8-config --cxxflags) $LDFLAGS $(pythia8-config --ldflags) -lHepMC
