@@ -84,6 +84,9 @@ tests:
       # Somehow downloading in advance causes a compilation error on x86 Linux only in CI
       - lhapdf install NNPDF23_lo_as_0130_qed &> download_log.txt
       - mg5_aMC pythia8_test.mg5
+      # mg5_aMC exits with status 0 even if a command fails with crash_on_error,
+      # so check that the Pythia8 shower wrote its output
+      - test -s PYTHIA8_INTERFACE_MG5_RUN/Events/run_01/tag_1_pythia8_events.hepmc.gz
 
 about:
   # modified University of Illinois/NCSA license
