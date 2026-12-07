@@ -1,0 +1,28 @@
+--- a/MG5aMC_PY8_interface.cc
++++ b/MG5aMC_PY8_interface.cc
+@@ -8,6 +8,11 @@
+ // c) CKKW-L and UMEPS-merged events
+ // d) UNLOPS NLO merged events
+ 
++// In Pythia releases after 8.312 the Pythia8Plugins headers each expand
++// PYTHIA8_PLUGIN_VERSIONS, which defines the same extern "C" functions, so a
++// program that includes more than one of them fails with redefinition errors.
++// NOPLUGIN makes the plugin macros empty. Older releases ignore it.
++#define NOPLUGIN
+ #include "Pythia8Plugins/HepMC2.h"
+ #include "Pythia8/Pythia.h"
+ #include <unistd.h>
+@@ -17,6 +22,13 @@
+ // Include UserHooks for randomly choosing between integrated and
+ // non-integrated treatment for unitarised merging.
+ #include "Pythia8Plugins/aMCatNLOHooks.h"
++// Pythia releases after 8.312 renamed amcnlo_unitarised_interface to
++// aMCatNLOHooks.
++#if PYTHIA_VERSION_INTEGER > 8312
++namespace Pythia8 {
++using amcnlo_unitarised_interface = aMCatNLOHooks;
++}
++#endif
+ 
+ using namespace Pythia8;
+ 
