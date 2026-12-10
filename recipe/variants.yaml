@@ -1,3 +1,9 @@
 pythia8:
+# Keep v8.318 first while .ci_support/migrations/pythia88318.yaml exists.
+# conda-smithy merges the migration's pythia8 list into this one position by
+# position, keeping the higher version, so it replaces the first entry here.
+# With v8.318 first, v8.311 and v8.312 are still built. cf. variant_key_add in
+# conda_smithy/variant_algebra.py
+- "8.318"
 - "8.311"
 - "8.312"
